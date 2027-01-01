@@ -3,13 +3,12 @@ using Chatbox.Models;
 
 namespace Chatbox.Tests;
 
-/// <summary>
-/// SLICE 1: era tester för att tolka OpenRouters svar. Skriv testet FÖRST (rött), sedan koden (grönt).
-/// Ett grönt exempel finns nedan. Skriv ett test per felform, med filerna i TestData/openrouter_*.json. De blir röda först.
-/// </summary>
+/// ///<summary>
+/// /// Testar att OpenRouters svar tolkas rätt. Ett lyckat svar ger texten, och varje felform blir en <see cref="ChatException"/>
+/// ///</summary>
 public class OpenRouterResponseParserTests
 {
-    // EXEMPEL: det lyckade svaret. Det här testet är grönt, eftersom parsern klarar det lyckade fallet.
+    // Scenario: Ett lyckat svar
     [Fact]
     public void Parse_OkResponse_ReturnsTheText()
     {
@@ -148,7 +147,7 @@ public class OpenRouterResponseParserTests
 
         // Assert
         Assert.Equal(200, ex.StatusCode);
-        Assert.Contains("svar", ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("inget svar att visa", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     // Scenario: Svaret har en tom lista med choices
@@ -163,6 +162,6 @@ public class OpenRouterResponseParserTests
 
         // Assert
         Assert.Equal(200, ex.StatusCode);
-        Assert.Contains("svar", ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("inget svar att visa", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 }
