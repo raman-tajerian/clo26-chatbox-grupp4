@@ -87,6 +87,7 @@ Se `GRUPP.md`. Skriv här om något inte syns i git.
 
 | Verktyg | Del av arbetet | Vad ändrades av oss |
 |---------|----------------|---------------------|
-| | | |
+| Claude Code (Martin) | TEST 1: bedömde korten, gav tips på struktur och granskade testerna. | Jag skrev in ändringarna själv. Claude såg att ett test skickade fel statuskod, och det rättade jag. |
+| Claude Code (Martin) | Git: hjälp med upstream och vilka brancher som kunde raderas. | Jag körde kommandona själv. |
 
 Använde ni ingen AI: skriv det.
