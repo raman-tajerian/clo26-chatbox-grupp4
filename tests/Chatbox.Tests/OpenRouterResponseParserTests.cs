@@ -3,13 +3,12 @@ using Chatbox.Models;
 
 namespace Chatbox.Tests;
 
-/// <summary>
-/// SLICE 1: era tester för att tolka OpenRouters svar. Skriv testet FÖRST (rött), sedan koden (grönt).
-/// Ett grönt exempel finns nedan. Skriv ett test per felform, med filerna i TestData/openrouter_*.json. De blir röda först.
-/// </summary>
+/// ///<summary>
+/// /// Testar att OpenRouters svar tolkas rätt. Ett lyckat svar ger texten, och varje felform blir en <see cref="ChatException"/>
+/// ///</summary>
 public class OpenRouterResponseParserTests
 {
-    // EXEMPEL: det lyckade svaret. Det här testet är grönt, eftersom parsern klarar det lyckade fallet.
+    // Scenario: Ett lyckat svar
     [Fact]
     public void Parse_OkResponse_ReturnsTheText()
     {
@@ -136,5 +135,33 @@ public class OpenRouterResponseParserTests
         Assert.Contains("modell", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    // De fyra formerna står i UPPGIFT.md. Skriv ett test för var och en, plus två egna: inte JSON, och tom text.
+    // Scenario: Svaret saknar choices
+    [Fact]
+    public void Parse_ResponseWithoutChoices_ThrowsChatException()
+    {
+        // Arrange
+        string body = TestFiles.Read("openrouter_no_choices.json");
+
+        // Act
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, body));
+
+        // Assert
+        Assert.Equal(200, ex.StatusCode);
+        Assert.Contains("inget svar att visa", ex.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Scenario: Svaret har en tom lista med choices
+    [Fact]
+    public void Parse_ResponseWithEmptyChoices_ThrowsChatException()
+    {
+        // Arrange
+        string body = TestFiles.Read("openrouter_empty_choices.json");
+
+        // Act
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, body));
+
+        // Assert
+        Assert.Equal(200, ex.StatusCode);
+        Assert.Contains("inget svar att visa", ex.Message, StringComparison.OrdinalIgnoreCase);
+    }
 }
